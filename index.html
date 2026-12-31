@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Task Management App</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Task Management App</h1>
+    </header>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <h2>My Projects</h2>
+
+            <div class="project-form">
+                <input
+                    type="text"
+                    id="projectName"
+                    placeholder="Enter project name"
+                >
+
+                <button id="addProjectBtn">Add Project</button>
+
+                <p id="projectError" class="error"></p>
+            </div>
+
+            <div id="projectList">
+                <!-- Project list will appear here -->
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN WORKSPACE -->
+        <main class="workspace">
+
+            <div class="workspace-header">
+
+                <h2 id="workspaceTitle">Select a Project</h2>
+
+                <div>
+                    <button id="renameProjectBtn">Rename Project</button>
+                    <button id="deleteProjectBtn">Delete Project</button>
+                </div>
+
+            </div>
+
+
+            <!-- TICKET CONTROLS -->
+            <div class="ticket-controls">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search tickets..."
+                >
+
+                <select id="priorityFilter">
+                    <option value="All">All Priorities</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+
+                <button id="openTicketModal">Add Ticket</button>
+
+            </div>
+
+
+            <p id="ticketCount">Showing 0 of 0 tickets</p>
+
+            <p id="completionSummary">0 of 0 tickets completed</p>
+
+
+            <!-- TICKET CARDS -->
+            <div id="ticketContainer">
+
+                <p class="empty-message">
+                    Select a project to view tickets.
+                </p>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- TICKET MODAL -->
+    <div id="ticketModal" class="modal">
+
+        <div class="modal-content">
+
+            <span id="closeModal" class="close">&times;</span>
+
+            <h2 id="modalHeading">Create Ticket</h2>
+
+            <form id="ticketForm">
+
+                <label>Ticket Title</label>
+
+                <input
+                    type="text"
+                    id="ticketTitle"
+                    placeholder="Enter ticket title"
+                >
+
+                <p id="titleError" class="error"></p>
+
+
+                <label>Description</label>
+
+                <textarea
+                    id="ticketDescription"
+                    placeholder="Enter ticket description"
+                ></textarea>
+
+                <p id="descriptionError" class="error"></p>
+
+
+                <label>Priority</label>
+
+                <select id="ticketPriority">
+                    <option value="">Select Priority</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+
+                <p id="priorityError" class="error"></p>
+
+
+                <button type="submit" id="submitTicketBtn">
+                    Create Ticket
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
