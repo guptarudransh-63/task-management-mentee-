@@ -1,0 +1,60 @@
+const { chromium } = require("playwright");
+const assert = require("node:assert/strict");
+const path = require("node:path");
+const { pathToFileURL } = require("node:url");
+
+(async () => {
+    const browser = await chromium.launch({ channel: "msedge", headless: true });
+    try {
+        const page = await browser.newPage();
+        const errors = [];
+        page.on("pageerror", error => errors.push(error.message));
+        const url = pathToFileURL(path.join(__dirname, "index.html")).href;
+        await page.goto(url);
+        await page.locator("#addProjectBtn").click();
+        assert.match(await page.locator("#projectError").innerText(), /name/i);
+        await page.locator("#projectName").fill("Coursework");
+        await page.locator("#addProjectBtn").click();
+        assert.equal(await page.locator("#workspaceTitle").innerText(), "Coursework");
+        await page.locator("#projectName").fill(" coursework ");
+        await page.locator("#addProjectBtn").click();
+        assert.match(await page.locator("#projectError").innerText(), /already/);
+        await page.locator("#openTicketModal").click();
+        await page.locator("#submitTicketBtn").click();
+        assert.match(await page.locator("#titleError").innerText(), /title/);
+        await page.locator("#ticketTitle").fill("Read chapter");
+        await page.locator("#ticketDescription").fill("Study notes");
+        await page.locator("#ticketPriority").selectOption("High");
+        await page.locator("#submitTicketBtn").click();
+        assert.equal(await page.locator(".ticket-card").count(), 1);
+        await page.getByRole("button", { name: "Mark Completed" }).click();
+        assert.match(await page.locator("#completionSummary").innerText(), /1 of 1/);
+        await page.getByRole("button", { name: "Edit", exact: true }).click();
+        await page.locator("#ticketTitle").fill("Read chapter two");
+        await page.locator("#submitTicketBtn").click();
+        assert.equal(await page.locator(".ticket-card h3").innerText(), "Read chapter two");
+        assert.match(await page.locator("#completionSummary").innerText(), /1 of 1/);
+        await page.locator("#searchInput").fill("  STUDY ");
+        assert.equal(await page.locator(".ticket-card").count(), 1);
+        await page.locator("#priorityFilter").selectOption("Low");
+        assert.equal(await page.locator(".ticket-card").count(), 0);
+        await page.locator("#priorityFilter").selectOption("All");
+        await page.locator("#searchInput").fill("");
+        await page.reload();
+        await page.getByRole("button", { name: "Coursework" }).click();
+        assert.equal(await page.locator(".ticket-card h3").innerText(), "Read chapter two");
+        page.once("dialog", dialog => dialog.accept("Coursework renamed"));
+        await page.locator("#renameProjectBtn").click();
+        assert.equal(await page.locator("#workspaceTitle").innerText(), "Coursework renamed");
+        page.once("dialog", dialog => dialog.accept());
+        await page.getByRole("button", { name: "Delete", exact: true }).click();
+        assert.equal(await page.locator(".ticket-card").count(), 0);
+        page.once("dialog", dialog => dialog.accept());
+        await page.locator("#deleteProjectBtn").click();
+        assert.equal(await page.locator("#workspaceTitle").innerText(), "Select a Project");
+        assert.deepEqual(errors, []);
+        console.log("Browser workflow tests passed.");
+    } finally {
+        await browser.close();
+    }
+})().catch(error => { console.error(error); process.exitCode = 1; });

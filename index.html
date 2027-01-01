@@ -28,6 +28,7 @@
                 <input
                     type="text"
                     id="projectName"
+                    aria-label="Project name"
                     placeholder="Enter project name"
                 >
 
@@ -45,6 +46,7 @@
 
         <!-- MAIN WORKSPACE -->
         <main class="workspace">
+            <p id="storageNotice" role="status"></p>
 
             <div class="workspace-header">
 
@@ -64,10 +66,11 @@
                 <input
                     type="text"
                     id="searchInput"
+                    aria-label="Search tickets"
                     placeholder="Search tickets..."
                 >
 
-                <select id="priorityFilter">
+                <select id="priorityFilter" aria-label="Filter by priority">
                     <option value="All">All Priorities</option>
                     <option value="High">High</option>
                     <option value="Medium">Medium</option>
@@ -99,17 +102,17 @@
 
 
     <!-- TICKET MODAL -->
-    <div id="ticketModal" class="modal">
+    <div id="ticketModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
 
         <div class="modal-content">
 
-            <span id="closeModal" class="close">&times;</span>
+            <button type="button" id="closeModal" class="close" aria-label="Close dialog">&times;</button>
 
             <h2 id="modalHeading">Create Ticket</h2>
 
             <form id="ticketForm">
 
-                <label>Ticket Title</label>
+                <label for="ticketTitle">Ticket Title</label>
 
                 <input
                     type="text"
@@ -120,7 +123,7 @@
                 <p id="titleError" class="error"></p>
 
 
-                <label>Description</label>
+                <label for="ticketDescription">Description</label>
 
                 <textarea
                     id="ticketDescription"
@@ -130,7 +133,7 @@
                 <p id="descriptionError" class="error"></p>
 
 
-                <label>Priority</label>
+                <label for="ticketPriority">Priority</label>
 
                 <select id="ticketPriority">
                     <option value="">Select Priority</option>

@@ -1,0 +1,11 @@
+{
+  "name": "task-management-assignment",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node browser-test.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.55.0"
+  }
+}
